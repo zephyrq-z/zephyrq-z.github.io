@@ -1,0 +1,54 @@
+<div class="pub-entry{% if entry.preview %} illustrated{% endif %}">
+  {% if entry.preview %}
+  <a class="figure" href="{{ entry.preview | prepend: '/images/papers/' | relative_url }}" target="_blank" rel="noopener">
+    <img src="{{ entry.preview | prepend: '/images/papers/' | relative_url }}" alt="Enlarge figure for {{ entry.title | escape }}">
+  </a>
+  {% endif %}
+  <div class="paper">
+  <div class="pub-title">
+    {% if entry.url %}
+      <a href="{{ entry.url }}" target="_blank">{{ entry.title }}</a>
+    {% elsif entry.doi %}
+      <a href="https://doi.org/{{ entry.doi }}" target="_blank">{{ entry.title }}</a>
+    {% elsif entry.arxiv %}
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}" target="_blank">{{ entry.title }}</a>
+    {% else %}
+      {{ entry.title }}
+    {% endif %}
+  </div>
+
+  <div class="pub-authors">
+    {%- for author in entry.author_array -%}
+      {%- assign author_name = author.first | append: ' ' | append: author.last -%}
+      {%- unless forloop.first -%}
+        {%- if forloop.last %}, &amp; {% else %}, {% endif -%}
+      {%- endunless -%}
+      {%- assign is_me = false -%}
+      {%- for ln in site.scholar.last_name -%}
+        {%- if author.last == ln -%}{%- assign is_me = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if is_me %}<strong>{{ author_name }}</strong>{% else %}{{ author_name }}{% endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="pub-meta">
+    {% if entry.journal %}<em>{{ entry.journal }}</em>, {{ entry.year }}{% endif %}
+    {% if entry.booktitle %}In <em>{{ entry.booktitle }}</em>, {{ entry.year }}{% endif %}
+    {% if entry.journal == nil and entry.booktitle == nil %}<span data-zh="arXiv 预印本，{{ entry.year }}">arXiv preprint, {{ entry.year }}</span>{% endif %}
+  </div>
+
+  <div class="pub-links">
+    {% if entry.pdf %}<a href="{{ entry.pdf }}">PDF</a>{% elsif entry.arxiv %}<a href="https://arxiv.org/pdf/{{ entry.arxiv }}">PDF</a>{% endif %}
+    {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="pub-btn">arXiv</a>{% endif %}
+    {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}" class="pub-btn">DOI</a>{% endif %}
+    {% if entry.code %}<a href="{{ entry.code }}" class="pub-btn" data-zh="代码">Code</a>{% endif %}
+    {% if entry.html %}<a href="{{ entry.html }}" class="pub-btn">HTML</a>{% endif %}
+    {% if entry.slides %}<a href="{{ entry.slides }}" class="pub-btn">Slides</a>{% endif %}
+    {% if entry.poster %}<a href="{{ entry.poster }}" class="pub-btn">Poster</a>{% endif %}
+  {% if entry.abstract %}
+    <button data-zh="摘要" type="button" aria-controls="abs-{{ entry.key }}" aria-expanded="false" onclick="const panel=document.getElementById(this.getAttribute('aria-controls'));panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',!panel.hidden)">Abstract</button>
+  {% endif %}
+  </div>
+  {% if entry.abstract %}{% assign translation = site.data.abstracts_zh[entry.key] %}<p {% if translation %}data-zh="{{ translation | escape }}"{% endif %} class="abstract" id="abs-{{ entry.key }}" hidden>{{ entry.abstract }}</p>{% endif %}
+  </div>
+</div>

@@ -1,3 +1,5 @@
 _site/
-push.sh
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
 .DS_Store

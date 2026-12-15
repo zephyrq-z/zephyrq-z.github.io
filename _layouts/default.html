@@ -1,33 +1,52 @@
 ---
-layout: compress
 ---
-
 <!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    <div id="main" role="main">
-      {% include sidebar.html %}
-    
-      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-        <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
-            {{ content }}
-          </section>
-        </div>
-      </article>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <meta name="theme-color" content="#7a1c82">
+</head>
+<body id="about-me">
+  <div class="top"><nav aria-label="Sections">
+    <a class="home" href="#about-me"><span class="en"><b>Zhengqi</b> Zhuang</span><b class="zh">庄正奇</b></a>
+    {% for item in site.data.navigation.main %}
+      <a data-zh="{{ item.zh }}" href="#{{ item.url | split: '#' | last }}">{{ item.title }}</a>
+    {% endfor %}
+    <div class="nav-actions">
+      {% if site.author.github %}
+        <a class="github" href="https://github.com/{{ site.author.github }}" aria-label="GitHub @{{ site.author.github }}" title="GitHub @{{ site.author.github }}" target="_blank" rel="noopener"></a>
+      {% endif %}
+      <button id="language" type="button" hidden>中文</button>
     </div>
-
-    {% include scripts.html %}
-
-  </body>
+  </nav></div>
+  <main>
+    {% assign person = site.author %}
+    {% assign photo_path = person.avatar | prepend: '/' %}
+    {% assign photo = site.static_files | where: 'path', photo_path | first %}
+    <aside>
+      {% if photo %}
+        <img class="portrait" width="1681" height="2000" src="{{ photo.path | relative_url }}?v=full" alt="{{ person.name | escape }}">
+      {% endif %}
+      <div>
+        <h1 data-zh="庄正奇">{{ person.name }}</h1>
+        <div class="bio"><span data-zh="2026 级软件工程直博生">PhD Student</span> <span data-zh="南京大学软件学院">The Software Institute of Nanjing University</span></div>
+        <div class="contacts">
+          <span class="location" data-zh="中国南京">{{ person.location }}</span>
+          {% assign contact = site.data.contacts %}
+          {% if contact.email %}<a class="email" href="mailto:{{ contact.email }}"><span>{{ contact.email | replace: '@', '<wbr>@' }}</span></a>{% endif %}
+          {% if person.github %}<a href="https://github.com/{{ person.github }}" class="github">GitHub</a>{% endif %}
+          {% if person.dblp %}<a href="{{ person.dblp }}" class="dblp">DBLP</a>{% endif %}
+          {% if contact.orcid %}<a class="orcid" href="{{ contact.orcid }}">ORCID</a>{% endif %}
+          {% if contact.semantic_scholar %}<a class="semantic-scholar" href="{{ contact.semantic_scholar }}">Semantic Scholar</a>{% endif %}
+          {% if person.googlescholar %}{% unless person.googlescholar contains 'YOUR_' %}<a href="{{ person.googlescholar }}">Google Scholar</a>{% endunless %}{% endif %}
+        </div>
+      </div>
+    </aside>
+    <article>
+    {{ content }}
+    </article>
+  </main>
+  {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+  <script src="{{ '/assets/js/language.js' | relative_url }}"></script>
+</body>
 </html>
