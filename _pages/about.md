@@ -48,6 +48,6 @@ redirect_from:
 
 <ul class="awards">
 {% for award in site.data.awards %}
-  <li><time datetime="{{ award.date }}" data-zh="{{ award.date | append: '-01' | date: '%Y 年 %-m 月' }}">{{ award.date | append: '-01' | date: '%b %Y' }}</time><span data-zh="{{ award.zh | escape }}">{{ award.en | escape }}</span></li>
+  <li><time datetime="{{ award.date }}" data-zh="{{ award.date | append: '-01' | date: '%Y 年 %-m 月' }}">{{ award.date | append: '-01' | date: '%b %Y' }}</time><span{% if award.bold %} class="award-bold"{% endif %} data-zh="{{ award.zh | escape }}">{{ award.en | escape }}</span></li>
 {% endfor %}
 </ul>
